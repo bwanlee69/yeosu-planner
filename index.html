@@ -231,7 +231,7 @@ footer{color:var(--muted);font-size:.74rem;text-align:center;padding:10px 0 28px
     stops=clone(DEFAULT); migrate();
   }
   function defaultLink(){return '';}
-  function migrate(){stops.forEach(function(st){if(!st.mode)st.mode='car';if(st.day===undefined)st.day=0;if(!st.time)st.time='';if(st.link===undefined)st.link='';});}
+  function migrate(){stops.forEach(function(st){if(!st.mode)st.mode='car';if(st.day===undefined)st.day=0;if(!st.time)st.time='';if(st.link===undefined)st.link='';if(/^용산역/.test(st.name||'')&&!st.dir){st.dir='https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent('용산역')+'&destination='+encodeURIComponent('순천역')+'&travelmode=transit';st.dirLabel='용산역→순천역 KTX 경로';}});}
   var saveT;
   function save(){
     flashSaved();
@@ -412,7 +412,7 @@ footer{color:var(--muted);font-size:.74rem;text-align:center;padding:10px 0 28px
         '<input type="text" data-i="'+i+'" class="nm" aria-label="장소 이름"/>'+
         (st.stay?'<div class="namerow">'+(lk?'<a class="hn hnlink" href="'+lk+'" target="_blank" rel="noopener">'+esc(st.stay)+' ↗</a>':'<span class="hn">'+esc(st.stay)+'</span>')+'</div>':'')+
         '<div class="nrow" style="flex-wrap:wrap"><select class="md" data-i="'+i+'" aria-label="교통편">'+modeOpts(st.mode)+'</select><span class="ctag" style="color:'+colorOf(c)+'">'+cname+'</span>'+(st.train?'<span class="rt">🚆 '+esc(st.train)+'</span>':'')+
-        '<a class="flychip" href="'+(i>0?route(i):place(st))+'" target="_blank" rel="noopener">🗺️ '+(i>0?(st.from?esc(st.from.name)+'→호텔 길찾기':'길찾기'):'지도')+' ↗</a>'+(st.tel?'<a class="flychip" href="tel:'+esc(st.tel)+'">📞 '+esc(st.tel)+'</a>':'')+'</div>'+
+        '<a class="flychip" href="'+(url(st.dir)||(i>0?route(i):place(st)))+'" target="_blank" rel="noopener">🗺️ '+(st.dirLabel?esc(st.dirLabel):i>0?(st.from?esc(st.from.name)+'→호텔 길찾기':'길찾기'):'지도')+' ↗</a>'+(st.tel?'<a class="flychip" href="tel:'+esc(st.tel)+'">📞 '+esc(st.tel)+'</a>':'')+'</div>'+
         (st.memo?'<div class="memo">'+esc(st.memo)+'</div>':'')+
         (st.stay?'':'<div class="lrow"><span class="ic">🔗</span><input class="lk" data-i="'+i+'" placeholder="링크"/><a class="go" data-i="'+i+'" target="_blank" rel="noopener">열기 ↗</a></div>')+'</div>'+
         '<div class="acts"><button data-i="'+i+'" class="up" title="위로">▲</button><button data-i="'+i+'" class="down" title="아래로">▼</button><button data-i="'+i+'" class="del" title="삭제">✕</button></div>';
