@@ -165,7 +165,7 @@ footer{color:var(--muted);font-size:.74rem;text-align:center;padding:10px 0 28px
     <div class="opt"><span class="otag n">숙소</span><span class="od"><b>호텔 라움 순천</b> · 체크인 16:00</span></div>
 
     <h3>2일차 1/9(토) — 선암사 · 순천만습지 → 여수</h3>
-    <div class="opt"><span class="otag w">10:00–15:00</span><span class="od"><b>순천여행 관광약자 이동차량 5시간</b> · 10,000원 (입장료·주차료 별도) · <b class="pr">이용일 7일 전까지 예약, 증빙서류를 내야 확정</b> · <a href="https://www.suncheon.go.kr/yeyak/0001/0010/0002" target="_blank" rel="noopener">순천시 바로예약 ↗</a> · <a href="tel:070-4162-9887">070-4162-9887</a></span></div>
+    <div class="opt"><span class="otag w">10:00–15:00</span><span class="od"><b>순천여행 관광약자 이동차량 5시간</b> · 10,000원 (입장료·주차료 별도) · <b>✓ 예약 완료</b> · <a href="https://www.suncheon.go.kr/yeyak/0001/0010/0002" target="_blank" rel="noopener">순천시 바로예약 ↗</a> · <a href="tel:070-4162-9887">070-4162-9887</a></span></div>
     <div class="opt"><span class="otag w">추천 배분</span><span class="od">10:00 호텔 출발 → 10:30–12:15 선암사 → 13:00–14:40 순천만습지 → 15:00 이용 종료</span></div>
     <div class="opt"><span class="otag r">15:00</span><span class="od">일반 택시로 <b>여수 벨메르</b>(약 34km, 40분) · 습지에서는 택시가 안 잡힐 수 있어 미리 호출</span></div>
     <div class="opt"><span class="otag r">18:00</span><span class="od">저녁 <b>한일관</b> · 봉산2로 32 · <a href="tel:061-654-0091">061-654-0091</a></span></div>
@@ -194,7 +194,7 @@ footer{color:var(--muted);font-size:.74rem;text-align:center;padding:10px 0 28px
   var ZMIN=0.3,ZMAX=60;
   var tx=0,ty=0,s=1; // group transform (viewBox units)
   var viewG, geomG, routeG, badgeG, pinG, leadG, geo=null;
-  var LS='yeosu2027_planner_v2';
+  var LS='yeosu2027_planner_v3';
 
   var SKEY='yeosu2027_start';
   var START='2027-01-08';
@@ -202,7 +202,7 @@ footer{color:var(--muted);font-size:.74rem;text-align:center;padding:10px 0 28px
   var DEFAULT=[
     {name:'용산역 (출발)',day:0,time:'13:30',nights:0,lon:126.96477,lat:37.52994,mode:'train',train:'KTX 517 · 용산 13:30→순천 16:08',link:'https://www.letskorail.com/',memo:'2시간 38분. 지도 범위 밖이라 북쪽에서 들어오는 선으로 표시. 타는 곳은 출발 15분 전 안내.'},
     {name:'순천 (IN)',day:0,time:'16:08',nights:1,lon:127.50837,lat:34.94093,mode:'train',train:'KTX 517 도착 16:08',stay:'🏨 호텔 라움 순천 · 체크인 16:00',link:'https://kr.hotels.com/ho1192695616/',tel:'010-2053-8088',memo:'순천역에서 호텔까지 걸어서 약 10분. 짐이 있으면 택시.'},
-    {name:'선암사',day:1,time:'10:30',nights:0,lon:127.33048,lat:34.99605,mode:'taxi',link:'https://www.suncheon.go.kr/yeyak/0001/0010/0002',tel:'070-4162-9887',memo:'10:00 호텔 출발 · 약 27km, 30분. 관광약자 이동차량 5시간(10:00–15:00). 주차장에서 절까지 약 1km 걷는 오르막.'},
+    {name:'선암사',day:1,time:'10:30',nights:0,lon:127.33048,lat:34.99605,mode:'taxi',link:'https://www.suncheon.go.kr/yeyak/0001/0010/0002',tel:'070-4162-9887',memo:'10:00 호텔 출발 · 약 27km, 30분. 관광약자 이동차량 5시간(10:00–15:00) ✓ 예약 완료. 주차장에서 절까지 약 1km 걷는 오르막.'},
     {name:'순천만습지 갈대밭',day:1,time:'13:00',nights:0,lon:127.50943,lat:34.88568,mode:'taxi',link:'https://scbay.suncheon.go.kr/',tel:'061-749-6052',memo:'선암사에서 약 33km, 40분. 겨울철 08:00–17:00. 갈대숲 탐방로 왕복 약 1시간.'},
     {name:'여수 벨메르',day:1,time:'15:45',nights:1,lon:127.67224,lat:34.74312,mode:'taxi',stay:'🏨 한화리조트 여수 벨메르 · 입실 15:00 / 퇴실 11:00',link:'https://www.hanwharesort.co.kr/irsweb/resort3/resort/rs_room.do?bp_cd=2201',tel:'061-924-1500',memo:'순천만습지에서 일반 택시로 약 34km, 40분.'},
     {name:'한일관 (저녁)',day:1,time:'18:00',nights:0,rt:true,lon:127.72616,lat:34.73242,mode:'taxi',tel:'061-654-0091',link:'https://map.kakao.com/link/map/한일관,34.73242,127.72616',memo:'해산물 한정식. 숙소에서 약 7km, 15분 (왕복 택시). 쉬는 시간 15:00–17:00.'},
