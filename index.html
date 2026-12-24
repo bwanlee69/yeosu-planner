@@ -194,13 +194,14 @@ footer{color:var(--muted);font-size:.74rem;text-align:center;padding:10px 0 28px
   var ZMIN=0.3,ZMAX=60;
   var tx=0,ty=0,s=1; // group transform (viewBox units)
   var viewG, geomG, routeG, badgeG, pinG, leadG, geo=null;
-  var LS='yeosu2027_planner_v1';
+  var LS='yeosu2027_planner_v2';
 
   var SKEY='yeosu2027_start';
   var START='2027-01-08';
   try{var _s=localStorage.getItem(SKEY);if(_s)START=_s;}catch(e){}
   var DEFAULT=[
-    {name:'순천 (IN)',day:0,time:'16:08',nights:1,lon:127.50837,lat:34.94093,mode:'train',train:'용산 13:30→순천 16:08 · KTX 517',stay:'🏨 호텔 라움 순천 · 체크인 16:00',link:'https://kr.hotels.com/ho1192695616/',tel:'010-2053-8088',memo:'순천역에서 호텔까지 걸어서 약 10분. 짐이 있으면 택시.'},
+    {name:'용산역 (출발)',day:0,time:'13:30',nights:0,lon:126.96477,lat:37.52994,mode:'train',train:'KTX 517 · 용산 13:30→순천 16:08',link:'https://www.letskorail.com/',memo:'2시간 38분. 지도 범위 밖이라 북쪽에서 들어오는 선으로 표시. 타는 곳은 출발 15분 전 안내.'},
+    {name:'순천 (IN)',day:0,time:'16:08',nights:1,lon:127.50837,lat:34.94093,mode:'train',train:'KTX 517 도착 16:08',stay:'🏨 호텔 라움 순천 · 체크인 16:00',link:'https://kr.hotels.com/ho1192695616/',tel:'010-2053-8088',memo:'순천역에서 호텔까지 걸어서 약 10분. 짐이 있으면 택시.'},
     {name:'선암사',day:1,time:'10:30',nights:0,lon:127.33048,lat:34.99605,mode:'taxi',link:'https://www.suncheon.go.kr/yeyak/0001/0010/0002',tel:'070-4162-9887',memo:'10:00 호텔 출발 · 약 27km, 30분. 관광약자 이동차량 5시간(10:00–15:00). 주차장에서 절까지 약 1km 걷는 오르막.'},
     {name:'순천만습지 갈대밭',day:1,time:'13:00',nights:0,lon:127.50943,lat:34.88568,mode:'taxi',link:'https://scbay.suncheon.go.kr/',tel:'061-749-6052',memo:'선암사에서 약 33km, 40분. 겨울철 08:00–17:00. 갈대숲 탐방로 왕복 약 1시간.'},
     {name:'여수 벨메르',day:1,time:'15:45',nights:1,lon:127.67224,lat:34.74312,mode:'taxi',stay:'🏨 한화리조트 여수 벨메르 · 입실 15:00 / 퇴실 11:00',link:'https://www.hanwharesort.co.kr/irsweb/resort3/resort/rs_room.do?bp_cd=2201',tel:'061-924-1500',memo:'순천만습지에서 일반 택시로 약 34km, 40분.'},
@@ -324,7 +325,7 @@ footer{color:var(--muted);font-size:.74rem;text-align:center;padding:10px 0 28px
       bg.setAttribute('style','cursor:pointer');
       bg.appendChild(el('circle',{r:11,cx:0,cy:0,fill:cssv('--surface'),stroke:col,'stroke-width':1.5}));
       var ic=el('text',{x:0,y:1,'text-anchor':'middle','dominant-baseline':'central','font-size':'11'});
-      ic.textContent=MODEICON[m]||'🚗';bg.appendChild(ic);
+      ic.textContent=MODEICON[m]||'🚗';bg.appendChild(ic);var fl=el('text',{x:16,y:4,'text-anchor':'start','class':'pinlabel farlab',fill:cssv('--fg'),stroke:cssv('--surface')});bg.appendChild(fl);
       badgeG.appendChild(bg);
     }
     updateBadgeScale();
@@ -333,7 +334,10 @@ footer{color:var(--muted);font-size:.74rem;text-align:center;padding:10px 0 28px
     badgeG.querySelectorAll('.mbadge').forEach(function(g){
       var i=+g.getAttribute('data-i'),A=stops[fromOf(i)],B=stops[i];if(!A||!B)return;var p=proj(A.lon,A.lat),q=proj(B.lon,B.lat);
       g.style.display=Math.hypot(p[0]-q[0],p[1]-q[1])*s<75*unit()?'none':'';
-      g.setAttribute('transform','translate('+g.getAttribute('data-bx')+','+g.getAttribute('data-by')+') scale('+inv+')');});}
+      var mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2,X=mx*s+tx,Y=my*s+ty,far=(X<0||X>VBW||Y<0||Y>VBH)&&countryOf(A.lon,A.lat)==='other',t=g.querySelector('.farlab');
+      if(far){var L=Math.hypot(p[0]-q[0],p[1]-q[1]),k=72*unit()/s/L;mx=q[0]+(p[0]-q[0])*k;my=q[1]+(p[1]-q[1])*k;}
+      if(t)t.textContent=far?('↑ '+A.name.replace(/\s*\(.*\)/,'')+' '+(A.time||'')):'';
+      g.setAttribute('transform','translate('+mx+','+my+') scale('+inv+')');});}
   function cycleMode(i){var order=['taxi','car','train','walk'];var cur=stops[i].mode||'car';var old=defaultLink(stops[i]);
     stops[i].mode=order[(order.indexOf(cur)+1)%4];
     if(!stops[i].link||stops[i].link===old)stops[i].link=defaultLink(stops[i]);
@@ -388,7 +392,7 @@ footer{color:var(--muted);font-size:.74rem;text-align:center;padding:10px 0 28px
       if(st.day!==pd){pd=st.day;var h=document.createElement('div');h.className='dayh';h.textContent=((+pd)+1)+'일차 · '+fmtMD(dateOf(pd));LIST.appendChild(h);}
       var c=countryOf(st.lon,st.lat),lk=url(st.link);
       var item=document.createElement('div');item.className='item '+c;
-      var cname=c==='it'?'여수':c==='pl'?'순천':'기타';
+      var cname=c==='it'?'여수':c==='pl'?'순천':(st.lat>37?'서울':'기타');
       item.innerHTML='<div class="ord">'+(i+1)+'</div>'+
         '<div class="fields"><div class="namerow"><input type="time" class="tm" data-i="'+i+'" aria-label="시간" value="'+esc(st.time)+'"/><select class="dy" data-i="'+i+'" aria-label="날짜">'+dayOpts(st.day)+'</select><span class="nd"><input type="number" min="0" max="30" value="'+(+st.nights||0)+'" data-i="'+i+'" class="ng" title="숙박 박수"/><span class="bk">박</span></span></div>'+
         '<input type="text" data-i="'+i+'" class="nm" aria-label="장소 이름"/>'+
